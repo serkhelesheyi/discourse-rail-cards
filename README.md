@@ -15,7 +15,7 @@ English and Persian interface translations are included. The hadith content itse
 ## Installation and configuration
 
 1. Install Right Sidebar Blocks and attach it to the relevant theme.
-2. In Discourse administration, install this repository as a theme component from its Git URL: `https://github.com/serkhelesheyi/discourse-rail-cards`.
+2. In Discourse administration, install this repository as a theme component from its Git URL: `https://github.com/serkhelesheyi/discourse-rail-cards`. For the released version, enter `v0.3.0` in the branch/ref field to pin it.
 3. Attach Rail Cards to the same active theme, preferably previewing it on a test theme first.
 4. Add the desired block names in the Right Sidebar Blocks `blocks` setting. Preserve any unrelated blocks already configured.
 
@@ -27,7 +27,7 @@ English and Persian interface translations are included. The hadith content itse
 ]
 ```
 
-Names correspond to `component:<name>` resolver entries. Blocks can be ordered or omitted independently. Availability on particular routes and screen sizes depends on the sidebar component and active theme. The 0.3.0 candidate defines a native `hadiths` objects setting.
+Names correspond to `component:<name>` resolver entries. Blocks can be ordered or omitted independently. Availability on particular routes and screen sizes depends on the sidebar component and active theme. The 0.3.0 release defines a native `hadiths` objects setting.
 
 ## Maintaining the hadith collection
 
@@ -98,7 +98,7 @@ Styles use Discourse color and typography variables rather than source-theme pri
 
 ## Compatibility and release checklist
 
-No minimum or maximum Discourse version is currently declared in `about.json`. The published 0.2.0 release includes isolated Node and Chromium tests and a GitHub Actions workflow. They do not compile or render the actual Ember component. See [testing](docs/TESTING.md) and [current status](PROJECT_STATUS.md). The target forum's Discourse version, sidebar version and runtime behavior have not been independently verified in this review.
+No minimum or maximum Discourse version is currently declared in `about.json`. The published 0.3.0 release includes isolated Node, schema/seed/locale and Chromium checks in GitHub Actions. They do not compile or render the actual Ember component. The maintainer reports successful runtime acceptance and final deployment; target sidebar revision, browser and full independent per-case traces remain unrecorded. See [testing](docs/TESTING.md) and [current status](PROJECT_STATUS.md).
 
 Before releasing changes:
 
@@ -113,7 +113,7 @@ Before releasing changes:
 
 ## Release workflow
 
-[Version 0.2.0](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.2.0) was published on 2026-12-02; main CI passed and the maintainer reports successful practical tests. The 0.3.0 candidate on the development branch is not released and requires native editor/runtime acceptance. Read [ROADMAP.md](ROADMAP.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md) before new work. Automatic extraction is a separate future proposal.
+[v0.3.0](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.3.0) was published on 2026-12-02; [main CI](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46947697520) passed, and the maintainer reports practical acceptance and final pinned deployment. Keep the prior 0.2.0 tag and independent data backups available. Read [ROADMAP.md](ROADMAP.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md) before new work. The next proposal is large-collection measurement; automatic extraction remains separate.
 
 ## References and license
 

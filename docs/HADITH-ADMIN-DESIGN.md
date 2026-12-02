@@ -1,6 +1,6 @@
 # 0.3.0 hadith editor — design checkpoint
 
-Status: implementation candidate installed and exercised by the maintainer on the target forum; not released. The root `settings.yml` contains the promoted [design fixture](prototypes/hadiths-settings.yml), and the card uses the pure settings adapter.
+Status: [v0.3.0](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.3.0) published; maintainer reports successful practical acceptance and final pinned deployment. The root `settings.yml` contains the promoted [design fixture](prototypes/hadiths-settings.yml), and the card uses the pure settings adapter.
 
 ## Verified against the installed core
 
@@ -58,6 +58,6 @@ On 2026-12-02 the maintainer supplied an image of the native editor and reported
 
 Verify public destinations as guest; do not populate the production theme with fictitious test records. Before rollback export settings and record the actual theme/component revision. The prior tag is immutable; administrator changes made in 0.3.0 will not appear in the older bundled-data display. Verify restoration on a test environment before relying on it.
 
-## Remaining prerequisite for release
+## Release and residual evidence
 
-The published 0.2.0 release and green CI are verified. PR #2 remains open and draft at `416ce88`; [CI](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46938616237) logs confirm 69 unit tests and 8 isolated Chromium cases. On 2026-12-02 the maintainer reported all requested final practical backup/restore, mixed-state, empty-update, reset, rollback/re-upgrade and three-card smoke checks successful. This is aggregate maintainer acceptance evidence, not independent confirmation of every subcase. Exact installed component/sidebar revisions and browser details were requested but not supplied. Preserve other outstanding rows; obtain explicit release approval including acceptance of residual gaps, verify new CI, then merge. Do not reset the curated collection. See [migration and rollback](MIGRATION-0.3.0.md). The design fixture under `docs/` remains a historical reference; runtime uses only the root settings.
+PR #2 merged and [v0.3.0](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.3.0) was published on 2026-12-02. [main CI](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46947697520) logs confirm 69 unit tests and 8 isolated Chromium cases, schema/seed/locale parity. The maintainer reports final deployment of component 94 pinned to `v0.3.0` with exact seven-record preservation and successful three-card smoke checks. This is aggregate maintainer evidence; the final console output, sidebar revision and browser details are not supplied. Retain the remaining unverified matrix subcases as evidence gaps, not completed independent tests. Do not reset the curated collection. The design fixture remains historical; runtime uses only the root settings.
