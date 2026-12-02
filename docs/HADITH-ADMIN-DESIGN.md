@@ -1,6 +1,6 @@
 # 0.3.0 hadith editor — design checkpoint
 
-Status: implementation candidate; not installed, not compiled by Discourse and not a release. The root `settings.yml` now contains the promoted [design fixture](prototypes/hadiths-settings.yml), and the card uses the pure settings adapter.
+Status: implementation candidate installed and exercised by the maintainer on the target forum; not released. The root `settings.yml` contains the promoted [design fixture](prototypes/hadiths-settings.yml), and the card uses the pure settings adapter.
 
 ## Verified against the installed core
 
@@ -38,26 +38,26 @@ Place these labels and corresponding descriptions under each locale's `theme_met
 
 ## Acceptance matrix for 0.3.0 (partial maintainer evidence)
 
-On 2026-12-02 the maintainer supplied an image of the native editor and reported adding and deleting several hadiths and correct card display. These are partial H02/H03/H09 observations; other scenario details and explicit per-case outcomes remain unrecorded. The usability follow-up changes the display identifier to `source` (not the stable record ID) and uses a bilingual schema name. Recheck existing saved records after updating; H10 is especially important. The historical design fixture retains the original identifier for reference.
+On 2026-12-02 the maintainer supplied an image of the native editor and reported adding and deleting several hadiths and correct card display. The maintainer subsequently confirmed the usability update (including the requested check of the saved records), then reported that the three final tests requested — disabling all records, a full same-forum topic URL, and an external URL — appeared to work correctly. These are maintainer-reported observations, not independently instrumented tests; do not infer unreported subcases. The historical design fixture retains the original identifier for reference. Exact installed component/sidebar revision and browser details remain unrecorded.
 
-| ID | Scenario | Expected |
-| --- | --- | --- |
-| H01 | First install/update from 0.2.0 | Four identical initial records, enabled; original links and ID `0001` preserved |
-| H02 | Native editor add/edit/save/reload | Changes persist; Arabic and Persian multiline text remains intact |
-| H03 | Delete, disable, reorder individually | Only valid enabled records participate; ordering persists |
-| H04 | Delete all or disable all | Card absent after reload; no accidental recovery of defaults |
-| H05 | Missing required field; malformed ID; duplicate ID | Schema error where supported; invalid entries cannot render; guidance is visible |
-| H06 | Optional blank translation or link | Only corresponding section/action omitted |
-| H07 | Valid relative and same-site full links | Correct topic and post routes, including a site base path, no new requests |
-| H08 | Invalid or external link | No navigation link rendered; text and source remain visible |
-| H09 | Persian/English, RTL/LTR editor and card | Localized labels, unchanged card layout, keyboard/focus behavior |
-| H10 | Existing custom settings across update | Values persist; empty saved collection stays empty |
-| H11 | Explicit reset to defaults | Four seeds restored only by deliberate reset |
-| H12 | Export, rollback and re-upgrade on test environment | 0.2.0 restored; exported user data can be recovered; document observed behavior |
-| H13 | Hot topics/quick links and original T01–T14 cases | No regressions; no added hadith request |
+| ID | Scenario | Expected | Evidence as of 2026-12-02 |
+| --- | --- | --- | --- |
+| H01 | First install/update from 0.2.0 | Four identical initial records, enabled; original links and ID `0001` preserved | YAML parity verified in CI; target first-install record details unreported |
+| H02 | Native editor add/edit/save/reload | Changes persist; Arabic and Persian multiline text remains intact | Add and display reported; exact multiline persistence unreported |
+| H03 | Delete, disable, reorder individually | Only valid enabled records participate; ordering persists | Delete and reorder behavior reported; individual subcases not all documented |
+| H04 | Delete all or disable all | Card absent after reload; no accidental recovery of defaults | Disable-all behavior reported successful; delete-all persistence unreported |
+| H05 | Missing required field; malformed ID; duplicate ID | Schema error where supported; invalid entries cannot render; guidance is visible | Unit validation verified; native editor subcases unreported |
+| H06 | Optional blank translation or link | Only corresponding section/action omitted | Unit coverage; target evidence pending |
+| H07 | Valid relative and same-site full links | Correct topic and post routes, including a site base path, no new requests | Full same-site topic URL reported successful; other subcases unreported |
+| H08 | Invalid or external link | No navigation link rendered; text and source remain visible | External URL hiding reported successful |
+| H09 | Persian/English, RTL/LTR editor and card | Localized labels, unchanged card layout, keyboard/focus behavior | Persian editor screenshot and correct display; other target subcases unreported |
+| H10 | Existing custom settings across update | Values persist; empty saved collection stays empty | Existing custom data retention reported after label update; saved empty array across update unreported |
+| H11 | Explicit reset to defaults | Four seeds restored only by deliberate reset | Pending on disposable test copy |
+| H12 | Export, rollback and re-upgrade on test environment | 0.2.0 restored; exported user data can be recovered; document observed behavior | Pending on disposable test copy |
+| H13 | Hot topics/quick links and original T01–T14 cases | No regressions; no added hadith request | Prior 0.2.0 manual acceptance and unchanged source; candidate-specific detailed check pending |
 
 Verify public destinations as guest; do not populate the production theme with fictitious test records. Before rollback export settings and record the actual theme/component revision. The prior tag is immutable; administrator changes made in 0.3.0 will not appear in the older bundled-data display. Verify restoration on a test environment before relying on it.
 
 ## Remaining prerequisite for release
 
-The published 0.2.0 release and green CI are verified; the maintainer explicitly confirmed completing the manual site tests successfully. Individual logs remain unavailable. For 0.3.0, complete H01–H13 with actual evidence and confirm branch CI before release. See [migration and rollback](MIGRATION-0.3.0.md). The design fixture under `docs/` remains a historical reference; runtime uses only the root settings.
+The published 0.2.0 release and green CI are verified. The 0.3.0 label-update branch at `94b405b` has green CI ([run 46922122295](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46922122295), 69 unit tests, 8 isolated browser cases and schema/locale parity). Record remaining native checks, especially explicit reset/export/rollback/recovery, on a separate test copy and obtain release approval before merge. Do not reset the curated collection. See [migration and rollback](MIGRATION-0.3.0.md). The design fixture under `docs/` remains a historical reference; runtime uses only the root settings.

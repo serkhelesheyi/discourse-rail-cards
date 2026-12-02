@@ -25,7 +25,8 @@ Gate: maintainer explicitly reported completing the target-forum practical tests
 - [x] Add unit and settings/locale parity tests; document migration/rollback.
 - [x] Implementation branch CI passed; maintainer reports adding/removing records and correct display.
 - [x] Improve native editor list labels using existing source field; clarify reorder behavior and large-list limitations.
-- [ ] Confirm follow-up CI, retention of existing custom records and remaining native editor/runtime H01–H13 on an unpublished test installation.
+- [x] Follow-up CI passed; maintainer reports retained custom records, disable-all behavior and correct same-site/external URL handling.
+- [ ] Record remaining native editor/runtime H01–H13 evidence, especially export, reset and rollback/re-upgrade on a disposable test copy.
 - [ ] Review, merge, tag and release only after successful acceptance and maintainer approval.
 
 See ADR-004 in [architecture](docs/ARCHITECTURE.md) and the [design and acceptance checklist](docs/HADITH-ADMIN-DESIGN.md). Daily selection and extraction remain deferred.

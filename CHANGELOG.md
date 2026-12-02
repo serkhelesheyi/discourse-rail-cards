@@ -5,7 +5,7 @@
 - Native `objects` settings for administrator-managed hadiths, localized labels, multiline fields, enabled state and four unchanged seed records.
 - Refine editor terminology and use the existing bibliographic source as the list label; no change to stored fields or identity.
 - Authoritative collection with no runtime fallback, validated eligible records and duplicate-ID filtering; same-site full URLs and existing relative topic/post routes.
-- Preserve existing card layout, random selection and no hadith network request. Add unit and YAML/default/locale parity tests; actual Discourse acceptance pending.
+- Preserve existing card layout, random selection and no hadith network request. Add unit and YAML/default/locale parity tests; candidate CI passed (69 unit tests and 8 isolated Chromium scenarios). Maintainer reports correct admin operations, retained edits, disable-all behavior and link handling; remaining acceptance checks are recorded in the design checklist.
 
 ## 0.2.0 — released 2026-12-02
 

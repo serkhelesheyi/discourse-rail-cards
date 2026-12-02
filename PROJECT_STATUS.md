@@ -1,6 +1,6 @@
 # Project status — 0.2.0 released / 0.3.0 implementation candidate
 
-Released baseline: `main` remains at `7ec180da94e021d01873b798ce08bd4606ec4f45`; admin usability patch base `feat/hadith-admin-settings` is `918a7e16cdf265e24e4d6f48bd33232fbe09083f` as checked on 2026-12-02. [PR #1](https://github.com/serkhelesheyi/discourse-rail-cards/pull/1) merged on 2026-12-02; annotated tag `v0.2.0` resolves to that merge commit; [Release](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.2.0) is published, neither draft nor prerelease. Candidate 0.3.0 is pushed to the development branch only. Historical evidence below is retained.
+Released baseline: `main` remains at `7ec180da94e021d01873b798ce08bd4606ec4f45`; acceptance checkpoint base `feat/hadith-admin-settings` is `94b405b88b3294d2b11a53da1db2b599a334c877` as checked on 2026-12-02. [PR #1](https://github.com/serkhelesheyi/discourse-rail-cards/pull/1) merged on 2026-12-02; annotated tag `v0.2.0` resolves to that merge commit; [Release](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.2.0) is published, neither draft nor prerelease. Candidate 0.3.0 is pushed to the development branch only. No open PR was observed. Historical evidence below is retained.
 
 | Item | Status / evidence |
 | --- | --- |
@@ -26,6 +26,9 @@ Released baseline: `main` remains at `7ec180da94e021d01873b798ce08bd4606ec4f45`;
 | Implementation CI | [Run 46917507204](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46917507204) at `918a7e1`: logs verify 69/69 unit tests (0 failed/skipped), schema/seed/both locale checks, and 8 isolated Chromium scenarios passed. |
 | Candidate forum evidence | Maintainer screenshot shows native Persian editor on 0.3.0 feature branch; maintainer reports adding/removing several records and correct display. These are partial practical observations, not all H01–H13. |
 | Admin usability patch | Source review of exact installed editor confirms arrows reorder, tree renders every record, no native search/pagination. Changed only schema display name/identifier and localized labels; no fields/defaults/IDs or runtime code changed. Local 69/69 and YAML/locale parity tests passed. Local browser could not launch due to missing executable. Large collection and actual persistence after update remain untested. |
+| Usability candidate CI | [Run 46922122295](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46922122295) at `94b405b`: logs verify 69/69 unit tests (0 failed/skipped), schema/seed/both locale checks and 8 isolated Chromium scenarios. |
+| Reported candidate follow-up | Maintainer confirmed the usability update worked, then reported that all requested manual checks appeared correct: disabling all entries hides the card, full same-site topic link works, external link is hidden. Existing custom records were reported retained after update. Per-case traces and other H01–H13 subcases remain unrecorded; see the design checklist. |
+| Acceptance checkpoint checks | Documentation-only patch; local 69/69 unit tests and YAML/locale checks passed. Browser could not launch locally (missing Chromium executable); prior CI browser pass applies to `94b405b`. |
 
 ## Decisions / assumptions
 
@@ -33,4 +36,4 @@ Three lines per text is the default visual budget. Link is a separate optional f
 
 ## Next single action
 
-Apply the admin usability patch on the feature branch and check CI. Back up the current saved collection and update only the test component; verify existing additions/deletions survive and source-based list labels display. Complete remaining H01–H13 before merge/release. Record actual sidebar revision and test environment. Evaluate large collections separately without changing production data.
+Record this acceptance checkpoint on the feature branch. Complete remaining H01–H13 evidence, especially export/reset/rollback and recovery using a disposable separate test component, not the curated collection. Obtain maintainer approval and open/review PR before merge; tag/release only after main CI succeeds. Record actual sidebar revision and test environment. Evaluate large collections separately without changing production data.
