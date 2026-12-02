@@ -8,7 +8,8 @@
 - [x] Keep random selection, bundled data, other cards and no hadith network request.
 - [x] Validate internal topic/post routes and add independent regression tests and CI configuration.
 - [ ] Maintainer supplies and verifies real public destinations; no placeholder links in production data.
-- [ ] Apply changes to a branch, review diff, and run CI on GitHub.
+- [x] Apply changes to a branch and review the initial diff (draft PR #1, `98ba8c5`).
+- [ ] Complete GitHub CI successfully (initial Node suite passed; browser setup failed on Ubuntu 26.04; runner pin follow-up pending CI).
 - [ ] Preview in target Discourse and complete `docs/TESTING.md`; record versions and results.
 - [ ] Merge and release after acceptance; keep prior revision available for rollback.
 

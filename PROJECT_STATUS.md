@@ -1,6 +1,6 @@
 # Project status — 0.2.0 candidate
 
-Reviewed baseline: `main`, commit `be3bfad8af29e17e04ff585f8759df3134ed21ab` (2026-12-02, Initial commit). Current package is an uncommitted change set prepared against that baseline. GitHub connector reported `pull: true`, `push: false`; no remote branch, commit, PR, merge, CI run or deployment was created by the assistant.
+Reviewed baseline: `main`, commit `be3bfad8af29e17e04ff585f8759df3134ed21ab` (2026-12-02, Initial commit). Candidate uploaded by the maintainer to `feat/hadith-topic-link`, commit [`98ba8c5a2513c35b7dcffaee8c420b8599832c6e`](https://github.com/serkhelesheyi/discourse-rail-cards/commit/98ba8c5a2513c35b7dcffaee8c420b8599832c6e), [draft PR #1](https://github.com/serkhelesheyi/discourse-rail-cards/pull/1). Review on 2026-12-02 confirmed 18 candidate blob hashes match the prepared patch; 5 original files remain unchanged. No merge, release or target deployment. GitHub connector write access was previously denied (HTTP 403); maintainer uploads via terminal. This follow-up records evidence from the reviewed commit, not a claimed subsequent push.
 
 | Item | Status / evidence |
 | --- | --- |
@@ -12,7 +12,8 @@ Reviewed baseline: `main`, commit `be3bfad8af29e17e04ff585f8759df3134ed21ab` (20
 | Chromium fixture | 8/8 layout cases passed locally using Python Playwright 1.57.0 and system Chromium. Real Ember render not exercised. |
 | Metadata and locales | JSON and YAML parsed; Persian/English rail keys match. |
 | Patch application | Six original changed files matched GitHub blob SHAs; local git apply/check, byte comparison of 18 changed/new files, and reverse-check passed. |
-| GitHub Actions | Workflow provided, not run remotely. |
+| GitHub Actions | [PR run 46838167864](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46838167864): 45/45 Node tests passed; Playwright dependency installation failed on Ubuntu 26.04 (`ubuntu-latest`), browser test skipped. Runner pinned to Ubuntu 24.04 in follow-up; CI rerun pending. |
+| Source review | No additional confirmed code defect identified in static review; actual Ember imports, modifier lifecycle, theme styling and navigation require target runtime checks. |
 | Target forum integration | Not run: target Discourse and sidebar versions, site access and real destination paths not supplied. |
 | Version 0.3.0 | Not started; gated by 0.2.0. |
 
@@ -22,4 +23,4 @@ Three lines per text is the default visual budget. Link is a separate optional f
 
 ## Next single action
 
-Apply the verified change set to a new branch, add at least one real public `topicUrl` (review source and permissions), then complete target-forum testing before release. After GitHub write access is available, record actual branch/commit and CI status here. For new sessions, read `AGENTS.md` first.
+Apply and push the runner-pin follow-up to the existing PR branch, then inspect the new CI run. Do not merge. Once both isolated suites pass, add verified public destination(s) and complete target-forum acceptance; record exact versions and outcomes before release. For new sessions, read `AGENTS.md` first.
