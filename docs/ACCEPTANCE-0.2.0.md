@@ -10,7 +10,7 @@
 
 - Test date: pending
 - Installed candidate commit or archive provenance: pending
-- Discourse version: pending
+- Discourse version: `v2026.12.0-latest-90-gceeee374c` (`ceeee374cf09ab3c598a9a56f99042bdcc85d880`), reported directly from the installed Git checkout in the app container.
 - Right Sidebar Blocks version or revision: pending
 - Theme and environment (staging/test/production): pending
 - Browser/version: pending
@@ -38,6 +38,7 @@ Use PASS, FAIL, NOT TESTED or N/A (with a reason). Do not mark an unexecuted tes
 | T14 | Rollback tested | Pending |
 
 - Explicit per-case acceptance sign-off: not recorded; maintainer reports successful installation and operation.
+- Maintainer also reported successful tests and requested continuation; the scope of the report does not identify individual T01–T14 scenarios. Do not mark the pending rows PASS on that basis.
 - Publication: completed; individual acceptance evidence remains pending. Do not infer PASS from publication.
 
 ## After merge (record only verified facts)

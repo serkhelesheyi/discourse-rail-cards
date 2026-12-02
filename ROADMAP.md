@@ -19,7 +19,7 @@ Gate: all required target-forum tests pass, verified destination(s) actually wor
 
 ## 0.3.0 — planned, not implemented
 
-Architecture discovery is underway; see proposed ADR-004 in [architecture](docs/ARCHITECTURE.md). Verify installed Discourse `objects` support. Design structured admin editing for Arabic, translation, source, topic link, identifier and enabled state; seed existing records without runtime fallback. Daily selection is deferred to a later milestone. Add integration tests and migration/rollback instructions. Do not begin implementation until the 0.2.0 gate passes.
+Architecture discovery verified `objects` support in the installed core revision. See proposed ADR-004 in [architecture](docs/ARCHITECTURE.md) and the [schema prototype and test plan](docs/HADITH-ADMIN-DESIGN.md). Structured admin editing covers Arabic, translation, source, topic link, identifier and enabled state; seed existing records without runtime fallback. Daily selection is deferred to a later milestone. Add integration tests and migration/rollback instructions. Do not begin implementation until the 0.2.0 gate passes.
 
 ## Later — separate proposal
 

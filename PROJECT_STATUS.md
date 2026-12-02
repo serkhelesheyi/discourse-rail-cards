@@ -1,6 +1,6 @@
 # Project status — 0.2.0 released / 0.3.0 discovery
 
-Released baseline: `main` and `feat/hadith-admin-settings` both point to `7ec180da94e021d01873b798ce08bd4606ec4f45` as checked on 2026-12-02. [PR #1](https://github.com/serkhelesheyi/discourse-rail-cards/pull/1) merged on 2026-12-02; annotated tag `v0.2.0` resolves to that merge commit; [Release](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.2.0) is published, neither draft nor prerelease. This documentation follow-up targets only `feat/hadith-admin-settings`; no runtime code changes. Historical candidate evidence below is retained.
+Released baseline: `main` remains at `7ec180da94e021d01873b798ce08bd4606ec4f45`; `feat/hadith-admin-settings` is at `2b5ad230d39e36f49071754b823256c9020e45b8` as checked on 2026-12-02. [PR #1](https://github.com/serkhelesheyi/discourse-rail-cards/pull/1) merged on 2026-12-02; annotated tag `v0.2.0` resolves to that merge commit; [Release](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.2.0) is published, neither draft nor prerelease. This design follow-up targets only `feat/hadith-admin-settings`; no runtime code changes. Historical candidate evidence below is retained.
 
 | Item | Status / evidence |
 | --- | --- |
@@ -17,7 +17,10 @@ Released baseline: `main` and `feat/hadith-admin-settings` both point to `7ec180
 | Target forum integration | Maintainer reported on 2026-12-02 that the component installed and worked without issues. Exact installed revision, Discourse/sidebar versions, test environment and individual T01–T14 outcomes are not yet documented. Both destinations require explicit public-access and content confirmation. See [acceptance record](docs/ACCEPTANCE-0.2.0.md). |
 | Released main CI | [Run 46908432474](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46908432474) on the merge SHA: logs confirm 46/46 unit tests (0 failed/skipped) and 8 isolated Chromium cases; no Ember runtime. |
 | Documentation checkpoint validation | Local Node v24.22.3: 46/46 tests passed. Local browser suite could not launch Chromium (browser executable missing); no new browser pass claimed. The released main CI browser result remains verified. |
-| Version 0.3.0 | Architecture discovery only; implementation gated by outstanding target acceptance and installed-version confirmation. |
+| Development branch CI | [Run 46913919059](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46913919059) at `2b5ad23`: 46 unit tests passed (0 failed/skipped), 8 isolated Chromium cases passed, verified from job logs. |
+| Installed core | Maintainer's terminal confirms `v2026.12.0-latest-90-gceeee374c` (`ceeee374cf09ab3c598a9a56f99042bdcc85d880`). Object manager, schema validator and admin editor source at this exact revision reviewed. Sidebar dependency revision and per-case acceptance still pending. |
+| Version 0.3.0 | Non-runtime [schema prototype and test plan](docs/HADITH-ADMIN-DESIGN.md) prepared. Implementation remains gated by outstanding target acceptance. |
+| Design checkpoint verification | Parsed YAML fixture and compared all four records field-for-field with the current bundled collection (excluding the added enabled flag); exact matches including string ID `0001`. Both textarea flags verified. Existing 46 unit tests passed locally. Browser suite could not launch locally because the Chromium executable is missing; no new browser pass claimed. No Discourse runtime test performed. |
 
 ## Decisions / assumptions
 
@@ -25,4 +28,4 @@ Three lines per text is the default visual budget. Link is a separate optional f
 
 ## Next single action
 
-Record the installed Discourse and Right Sidebar Blocks revisions, target environment, destination checks and individual T01–T14 outcomes in `docs/ACCEPTANCE-0.2.0.md`; the release already exists and must not be repeated. Confirm the architecture proposal in `docs/ARCHITECTURE.md` before implementing 0.3.0. Unrecorded runtime checks remain unverified.
+Complete the outstanding target acceptance fields in `docs/ACCEPTANCE-0.2.0.md` (sidebar revision, test environment, destination checks and individual T01–T14 outcomes). Installed core revision and successful branch CI are now recorded. Once the gate passes, promote the schema prototype to the root settings and implement the adapter in small changes. Unrecorded runtime checks remain unverified.
