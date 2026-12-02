@@ -1,0 +1,12 @@
+fa_IR:
+  theme_metadata:
+    description: "سه کارت مستقل برای نمایش در افزونهٔ نوار کناری دیسکورس."
+  rail:
+    hadith_title: "حدیث کوتاه"
+    hadith_more: "بیشتر"
+    hadith_less: "کمتر"
+    hot_topics_title: "داغ‌ترین موضوعات"
+    show_all: "نمایش همه"
+    links_title: "پیوندهای سریع"
+    all_categories: "همه دسته‌بندی‌ها"
+    about: "درباره انجمن"

@@ -1,0 +1,12 @@
+en:
+  theme_metadata:
+    description: "Three independent cards for the Discourse Right Sidebar Blocks component."
+  rail:
+    hadith_title: "A short hadith"
+    hadith_more: "Read more"
+    hadith_less: "Show less"
+    hot_topics_title: "Hot topics"
+    show_all: "Show all"
+    links_title: "Quick links"
+    all_categories: "All categories"
+    about: "About the community"
