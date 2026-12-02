@@ -1,6 +1,6 @@
 # Migration and rollback — 0.3.0 candidate
 
-Do not install the unreleased candidate on the active production theme. It has not yet been compiled or acceptance-tested on the forum.
+Do not attach the unreleased candidate to an active production theme for testing. The maintainer has exercised native editing and reported successful independent JSON recovery; remaining acceptance is tracked in the design checklist.
 
 ## Before upgrade
 
@@ -13,6 +13,16 @@ Do not install the unreleased candidate on the active production theme. It has n
 0.2.0 had no component settings. The new `hadiths` objects setting supplies the four exact original records as defaults, enabled. Verify IDs, full strings, citations and optional paths before changing anything. Then exercise the native editor and the [H01–H13 checklist](HADITH-ADMIN-DESIGN.md). Reload after saves. New records are disabled by default; review before enabling. The settings collection is authoritative: saved empty arrays are not replaced with the original defaults by the card.
 
 Do not intentionally reset the setting unless restoring the shipped defaults is desired. For a component with saved custom values, export/record them before an update and confirm they survive; specifically test a saved empty array. A theme export or backup must be checked to actually contain the saved object values before being relied on; keep a separate copy of the complete values if needed. No claim is made that an untested export format restores these settings automatically.
+
+## Independent JSON backup and recovery
+
+On the standard Docker installation, enter the app container with `sudo ./launcher enter app` from `/var/discourse`, then use `rails c` (the container wrapper selects the appropriate user and environment). Running Rails as root directly caused PostgreSQL peer authentication failure on the target installation. Do not create a database or modify authentication to work around that error.
+
+Confirm the source component ID and name before reading `theme.get_setting(:hadiths)`. Preserve the entire returned array as JSON, including disabled records, optional fields and order; do not filter or normalize the backup. Write a new private file (mode 0600), parse it back, compare it with a fresh database read, compute SHA-256, and copy it out of the container and off the server. Keep backups outside the public Git repository. The administrator's settings are stored by Discourse, not GitHub. Do not assume a theme ZIP includes custom setting values.
+
+Restore only to a separately installed, unattached candidate with a verified distinct ID, matching settings schema and no existing custom data. Verify the file checksum and original data before the operation. In a `Theme.transaction`, use `test_theme.update_setting(:hadiths, data)` and `test_theme.save!`, then compare a fresh `Theme.find(test_theme.id).get_setting(:hadiths)` to the parsed array; raise on mismatch to roll back. After commit, verify the saved setting exists and the source is unchanged. Check the native editor as well. Never run reset, deletion or restoration against the curated source.
+
+Evidence on 2026-12-02: maintainer terminal output shows 7 enabled records, 4060-byte JSON and exact equality with the source DB. Off-server transfer and restore to a separate candidate were reported successful, not independently instrumented. Mixed-state recovery, saved empty array, explicit reset and rollback/re-upgrade are separate remaining tests. No claim is made for native theme ZIP backup or recovery.
 
 ## Rollback
 

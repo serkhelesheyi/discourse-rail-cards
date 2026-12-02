@@ -1,6 +1,6 @@
 # Project status — 0.2.0 released / 0.3.0 implementation candidate
 
-Released baseline: `main` remains at `7ec180da94e021d01873b798ce08bd4606ec4f45`; acceptance checkpoint base `feat/hadith-admin-settings` is `94b405b88b3294d2b11a53da1db2b599a334c877` as checked on 2026-12-02. [PR #1](https://github.com/serkhelesheyi/discourse-rail-cards/pull/1) merged on 2026-12-02; annotated tag `v0.2.0` resolves to that merge commit; [Release](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.2.0) is published, neither draft nor prerelease. Candidate 0.3.0 is pushed to the development branch only. No open PR was observed. Historical evidence below is retained.
+Released baseline: `main` remains at `7ec180da94e021d01873b798ce08bd4606ec4f45`; reviewed feature head is `60aa2d62531a9db4eab80d1bfb8e8bc806d3b73c` on 2026-12-02. [PR #1](https://github.com/serkhelesheyi/discourse-rail-cards/pull/1) merged and [v0.2.0](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.2.0) is published. [PR #2](https://github.com/serkhelesheyi/discourse-rail-cards/pull/2) is open, draft, unmerged and mergeable. No v0.3.0 tag or release was found. Historical evidence below is retained.
 
 | Item | Status / evidence |
 | --- | --- |
@@ -29,6 +29,9 @@ Released baseline: `main` remains at `7ec180da94e021d01873b798ce08bd4606ec4f45`;
 | Usability candidate CI | [Run 46922122295](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46922122295) at `94b405b`: logs verify 69/69 unit tests (0 failed/skipped), schema/seed/both locale checks and 8 isolated Chromium scenarios. |
 | Reported candidate follow-up | Maintainer confirmed the usability update worked, then reported that all requested manual checks appeared correct: disabling all entries hides the card, full same-site topic link works, external link is hidden. Existing custom records were reported retained after update. Per-case traces and other H01–H13 subcases remain unrecorded; see the design checklist. |
 | Acceptance checkpoint checks | Documentation-only patch; local 69/69 unit tests and YAML/locale checks passed. Browser could not launch locally (missing Chromium executable); prior CI browser pass applies to `94b405b`. |
+| Head CI | [Run 46926902178](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46926902178) and [run 46925101027](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46925101027): successful check runs on `60aa2d6`; job logs confirm 69 unit tests passed (0 failed/skipped) and 8 isolated Chromium scenarios in each. No Ember integration test. |
+| Independent JSON backup | Maintainer terminal output on 2026-12-02: 7 records, all enabled; saved setting exists in DB; 4060-byte JSON; exact parsed-array equality and fresh DB equality both true; SHA-256 computed. Maintainer reports successful transfer to server host and personal computer. Transfer hashes were not separately supplied. |
+| Restore checkpoint | Maintainer reports successful restore of all 7 records to a separate unattached candidate and the requested verification, including original unchanged. Individual restore output, target ID and exact installed component revisions were not supplied. No independent server access. Mixed enabled/disabled data, saved empty array, reset and rollback/re-upgrade remain pending. See [migration guide](docs/MIGRATION-0.3.0.md). |
 
 ## Decisions / assumptions
 
@@ -36,4 +39,4 @@ Three lines per text is the default visual budget. Link is a separate optional f
 
 ## Next single action
 
-Record this acceptance checkpoint on the feature branch. Complete remaining H01–H13 evidence, especially export/reset/rollback and recovery using a disposable separate test component, not the curated collection. Obtain maintainer approval and open/review PR before merge; tag/release only after main CI succeeds. Record actual sidebar revision and test environment. Evaluate large collections separately without changing production data.
+Complete remaining H01–H13 evidence, especially mixed enabled/disabled and empty collection persistence, explicit reset, rollback/re-upgrade and the three-card smoke test on an isolated test theme. Record actual installed component/sidebar revisions, browser and environment. Review PR #2, obtain explicit release approval, mark ready, merge only after CI passes; tag/release only after main CI succeeds. This documentation checkpoint has not run new regression tests yet. Evaluate large collections separately without changing production data.
