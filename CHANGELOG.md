@@ -6,7 +6,7 @@
 - Refine editor terminology and use the existing bibliographic source as the list label; no change to stored fields or identity.
 - Authoritative collection with no runtime fallback, validated eligible records and duplicate-ID filtering; same-site full URLs and existing relative topic/post routes.
 - Preserve existing card layout, random selection and no hadith network request. Add unit and YAML/default/locale parity tests; candidate CI passed (69 unit tests and 8 isolated Chromium scenarios). Maintainer reports correct admin operations, retained edits, disable-all behavior and link handling; remaining acceptance checks are recorded in the design checklist.
-- Independent JSON backup verified from maintainer terminal output (7 records); off-server transfer and restoration to a separate candidate reported successful. Reset and rollback/re-upgrade remain pending; no new runtime code in this checkpoint.
+- Independent JSON backup verified from maintainer terminal output (7 records); off-server transfer and restoration to a separate candidate reported successful. Maintainer also reports successful mixed-state recovery, empty collection across update, reset, rollback/re-upgrade and three-card smoke tests. Individual traces remain unavailable; no new runtime code in this checkpoint.
 
 ## 0.2.0 — released 2026-12-02
 

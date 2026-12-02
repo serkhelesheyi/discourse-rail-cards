@@ -27,7 +27,8 @@ Gate: maintainer explicitly reported completing the target-forum practical tests
 - [x] Improve native editor list labels using existing source field; clarify reorder behavior and large-list limitations.
 - [x] Follow-up CI passed; maintainer reports retained custom records, disable-all behavior and correct same-site/external URL handling.
 - [x] Independent JSON export and exact DB comparison evidenced by maintainer terminal output; off-server copy and separate candidate restore reported successful.
-- [ ] Record remaining native editor/runtime H01–H13 evidence, especially mixed enabled/disabled data, saved empty array, explicit reset, rollback/re-upgrade and candidate smoke tests on a disposable test copy.
+- [x] Maintainer reports successful mixed-state recovery, saved empty array across update, reset, rollback/re-upgrade and three-card smoke tests on a disposable test copy.
+- [ ] Record missing per-case traces and installed revisions where available; obtain maintainer acceptance of residual evidence gaps before merge.
 - [ ] Review, merge, tag and release only after successful acceptance and maintainer approval.
 
 See ADR-004 in [architecture](docs/ARCHITECTURE.md) and the [design and acceptance checklist](docs/HADITH-ADMIN-DESIGN.md). Daily selection and extraction remain deferred.
