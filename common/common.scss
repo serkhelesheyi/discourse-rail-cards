@@ -53,84 +53,108 @@
   }
 }
 
+// BEGIN hadith card styles (plain CSS-compatible for browser regression tests).
 .block-rail-hadith {
-  --rail-hadith-body-max-height: 9.5rem;
-
-  &__body {
-    min-width: 0;
-    margin-top: 0.75rem;
-    overflow-wrap: anywhere;
-
-    &.is-collapsed {
-      max-height: var(--rail-hadith-body-max-height);
-      overflow: hidden;
-    }
-  }
-
-  &__arabic {
-    margin: 0;
-    color: var(--primary);
-    font-size: var(--font-0);
-    font-weight: 500;
-    line-height: 2;
-    text-align: start;
-    unicode-bidi: plaintext;
-  }
-
-  &__translation {
-    margin: 0.75rem 0 0;
-    color: var(--primary-high);
-    font-size: var(--font-down-1);
-    line-height: 1.8;
-    text-align: start;
-    unicode-bidi: plaintext;
-  }
-
-  &__source {
-    margin: 0.5rem 0 0;
-    color: var(--primary-medium);
-    font-size: var(--font-down-2);
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-  }
-
-  &__toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3125rem;
-    margin-top: 0.5rem;
-    padding: 0.25rem 0;
-    color: var(--tertiary);
-    font-size: var(--font-down-1);
-    font-weight: 500;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-
-    &:hover,
-    &:focus-visible {
-      color: var(--tertiary-hover);
-    }
-
-    .d-icon {
-      font-size: var(--font-down-2);
-    }
-  }
+  --rail-hadith-preview-lines: 3;
 }
 
-html[dir="rtl"] {
-  .block-rail-hadith.block-rail-panel
-    .block-rail-hadith__body
-    > p.block-rail-hadith__arabic,
-  .block-rail-hadith.block-rail-panel
-    .block-rail-hadith__body
-    > p.block-rail-hadith__translation,
-  .block-rail-hadith.block-rail-panel
-    > p.block-rail-hadith__source {
-    direction: rtl;
-    text-align: start;
-  }
+.block-rail-hadith__body {
+  min-width: 0;
+  margin-top: 0.75rem;
 }
+
+.block-rail-hadith__arabic,
+.block-rail-hadith__translation {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  text-align: start;
+  unicode-bidi: plaintext;
+}
+
+.block-rail-hadith__arabic {
+  margin: 0;
+  color: var(--primary);
+  font-size: var(--font-0);
+  font-weight: 500;
+  line-height: 2;
+}
+
+.block-rail-hadith__translation {
+  margin: 0.75rem 0 0;
+  color: var(--primary-high);
+  font-size: var(--font-down-1);
+  line-height: 1.8;
+}
+
+.block-rail-hadith__body.is-collapsed > [data-rail-hadith-text] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--rail-hadith-preview-lines);
+  overflow: hidden;
+}
+
+.block-rail-hadith__source {
+  margin: 0.5rem 0 0;
+  color: var(--primary-medium);
+  font-size: var(--font-down-2);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  text-align: start;
+}
+
+.block-rail-hadith__footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--primary-low);
+}
+
+.block-rail-hadith__toggle,
+.block-rail-hadith__topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  min-height: 2rem;
+  max-width: 100%;
+  padding: 0.25rem 0;
+  color: var(--tertiary);
+  font: inherit;
+  font-size: var(--font-down-1);
+  font-weight: 500;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.block-rail-hadith__topic {
+  margin-inline-start: auto;
+}
+
+.block-rail-hadith__toggle:hover,
+.block-rail-hadith__topic:hover {
+  color: var(--tertiary-hover);
+  text-decoration: underline;
+}
+
+.block-rail-hadith__toggle:focus-visible,
+.block-rail-hadith__topic:focus-visible {
+  outline: 2px solid var(--tertiary);
+  outline-offset: 2px;
+}
+
+.block-rail-hadith__footer .d-icon {
+  flex: 0 0 auto;
+  font-size: var(--font-down-2);
+}
+
+// Direction is handled by the theme/Discourse icon system; do not double-flip.
+// END hadith card styles.
 
 .block-rail-hot-topics {
   &__list {
