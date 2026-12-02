@@ -1,6 +1,6 @@
 # 0.3.0 hadith editor — design checkpoint
 
-Status: design fixture only; not installed, not compiled by Discourse and not a release. The root `settings.yml` and all runtime files remain unchanged. The schema fixture is [here](prototypes/hadiths-settings.yml).
+Status: implementation candidate; not installed, not compiled by Discourse and not a release. The root `settings.yml` now contains the promoted [design fixture](prototypes/hadiths-settings.yml), and the card uses the pure settings adapter.
 
 ## Verified against the installed core
 
@@ -28,7 +28,7 @@ Place these labels and corresponding descriptions under each locale's `theme_met
 | source | Scientific source | منبع علمی | Required bibliographic plain text |
 | topicUrl | Related forum link | پیوند مرتبط انجمن | Optional public internal topic/post address |
 
-## Implementation sequence after acceptance
+## Implementation sequence
 
 1. Promote the fixture to `settings.yml`, add complete localized labels/descriptions and confirm the native admin editor on an unpublished test installation. Do not attach the prototype to the production theme.
 2. Introduce a pure collection adapter. Read the setting once per card instance; filter invalid records and records not explicitly enabled; never fall back to bundled defaults. Keep the original module temporarily as a migration parity reference, not a runtime source.
@@ -56,6 +56,6 @@ Place these labels and corresponding descriptions under each locale's `theme_met
 
 Verify public destinations as guest; do not populate the production theme with fictitious test records. Before rollback export settings and record the actual theme/component revision. The prior tag is immutable; administrator changes made in 0.3.0 will not appear in the older bundled-data display. Verify restoration on a test environment before relying on it.
 
-## Remaining prerequisite
+## Remaining prerequisite for release
 
-The published 0.2.0 release and green CI are verified; the maintainer's general success report does not identify individual target cases. Record outstanding items in [the acceptance checklist](ACCEPTANCE-0.2.0.md) before implementing runtime behavior. The design fixture intentionally lives under `docs/` and is not an executable theme configuration.
+The published 0.2.0 release and green CI are verified; the maintainer explicitly confirmed completing the manual site tests successfully. Individual logs remain unavailable. For 0.3.0, complete H01–H13 with actual evidence and confirm branch CI before release. See [migration and rollback](MIGRATION-0.3.0.md). The design fixture under `docs/` remains a historical reference; runtime uses only the root settings.

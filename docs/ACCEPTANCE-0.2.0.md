@@ -39,7 +39,8 @@ Use PASS, FAIL, NOT TESTED or N/A (with a reason). Do not mark an unexecuted tes
 
 - Explicit per-case acceptance sign-off: not recorded; maintainer reports successful installation and operation.
 - Maintainer also reported successful tests and requested continuation; the scope of the report does not identify individual T01–T14 scenarios. Do not mark the pending rows PASS on that basis.
-- Publication: completed; individual acceptance evidence remains pending. Do not infer PASS from publication.
+- Subsequent explicit maintainer confirmation on 2026-12-02: manual practical tests were performed on the forum and all worked correctly, following the request to confirm outstanding acceptance (including guest links and rollback). Accept this as maintainer-reported aggregate practical acceptance for proceeding with development. Individual trace logs, exact browser/sidebar revision and test environment details were not supplied; individual rows below remain unverified independently. This is not a new automated runtime test.
+- Publication: completed; maintainer explicitly accepted practical tests. Individual evidence remains unavailable; development may proceed on this reported acceptance.
 
 ## After merge (record only verified facts)
 

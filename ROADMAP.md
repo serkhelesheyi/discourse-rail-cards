@@ -15,11 +15,18 @@
 - [x] PR #1 merged; `v0.2.0` tag and [release](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.2.0) published on 2026-12-02; [main CI](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46908432474) passed.
 - [ ] Verify rollback availability and remaining target-forum acceptance evidence.
 
-Gate: all required target-forum tests pass, verified destination(s) actually work, no unrelated card regressions, and maintainer approves deployment. The release is already published; outstanding evidence remains open and is a gate for 0.3.0 implementation.
+Gate: maintainer explicitly reported completing the target-forum practical tests successfully on 2026-12-02 and requested continuation. Proceed with development on that evidence; preserve the outstanding per-case trace and environment metadata in the acceptance record. No independent runtime verification is claimed.
 
-## 0.3.0 — planned, not implemented
+## 0.3.0 — implementation candidate; not released
 
-Architecture discovery verified `objects` support in the installed core revision. See proposed ADR-004 in [architecture](docs/ARCHITECTURE.md) and the [schema prototype and test plan](docs/HADITH-ADMIN-DESIGN.md). Structured admin editing covers Arabic, translation, source, topic link, identifier and enabled state; seed existing records without runtime fallback. Daily selection is deferred to a later milestone. Add integration tests and migration/rollback instructions. Do not begin implementation until the 0.2.0 gate passes.
+- [x] Verify installed core and native editor source; record schema design.
+- [x] Implement structured settings and localized controls, preserve four initial texts and filter enabled valid records without fallback.
+- [x] Implement same-origin full addressing and retain relative URL validation.
+- [x] Add unit and settings/locale parity tests; document migration/rollback.
+- [ ] Confirm candidate branch CI and actual native editor/runtime H01–H13 on an unpublished test installation.
+- [ ] Review, merge, tag and release only after successful acceptance and maintainer approval.
+
+See ADR-004 in [architecture](docs/ARCHITECTURE.md) and the [design and acceptance checklist](docs/HADITH-ADMIN-DESIGN.md). Daily selection and extraction remain deferred.
 
 ## Later — separate proposal
 
