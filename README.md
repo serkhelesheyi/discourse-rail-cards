@@ -108,7 +108,7 @@ Styles use Discourse color and typography variables rather than source-theme pri
 
 ## Compatibility and release checklist
 
-No minimum or maximum Discourse version is currently declared in `about.json`. The candidate includes isolated Node and Chromium tests and a GitHub Actions workflow. They do not compile or render the actual Ember component. See [testing](docs/TESTING.md) and [current status](PROJECT_STATUS.md). The target forum's Discourse version, sidebar version and runtime behavior have not been independently verified in this review.
+No minimum or maximum Discourse version is currently declared in `about.json`. The published 0.2.0 release includes isolated Node and Chromium tests and a GitHub Actions workflow. They do not compile or render the actual Ember component. See [testing](docs/TESTING.md) and [current status](PROJECT_STATUS.md). The target forum's Discourse version, sidebar version and runtime behavior have not been independently verified in this review.
 
 Before releasing changes:
 
@@ -123,7 +123,7 @@ Before releasing changes:
 
 ## Release workflow
 
-Version 0.2.0 is a candidate until integrated tests pass on the target forum. Read [ROADMAP.md](ROADMAP.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md) before starting any new work. Structured admin-managed hadiths are reserved for 0.3.0; automatic extraction is a separate future proposal.
+[Version 0.2.0](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.2.0) was published on 2026-12-02; main CI passed. The maintainer reports successful installation and general operation; individual target-forum acceptance results and installed revision remain unverified. Read [ROADMAP.md](ROADMAP.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md) before starting any new work. Structured admin-managed hadiths are reserved for 0.3.0; automatic extraction is a separate future proposal.
 
 ## References and license
 

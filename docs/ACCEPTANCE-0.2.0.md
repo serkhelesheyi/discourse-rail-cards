@@ -1,12 +1,12 @@
-# Acceptance record — 0.2.0 candidate
+# Acceptance record — 0.2.0 published release
 
 ## Evidence already available (2026-12-02)
 
-- Reviewed candidate: `d0a187f6827a280d34fe14a5b2673f832d8923ef`, [draft PR #1](https://github.com/serkhelesheyi/discourse-rail-cards/pull/1).
+- Reviewed candidate: `d0a187f6827a280d34fe14a5b2673f832d8923ef`, [PR #1](https://github.com/serkhelesheyi/discourse-rail-cards/pull/1).
 - [CI run 46842900501](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46842900501): 46 unit tests passed, zero failed/skipped; 8 isolated Chromium layout cases passed. No Ember integration test in CI.
 - Maintainer reports successful installation and operation without issues. This is general runtime evidence, not individual confirmation of every case below.
 
-## Maintainer: complete before merge
+## Maintainer: remaining retrospective acceptance evidence
 
 - Test date: pending
 - Installed candidate commit or archive provenance: pending
@@ -37,13 +37,13 @@ Use PASS, FAIL, NOT TESTED or N/A (with a reason). Do not mark an unexecuted tes
 | T13 | Guest / low privilege, public content and no hadith fetch | Pending |
 | T14 | Rollback tested | Pending |
 
-- Maintainer approval to release: pending
-- Release gate: pending individual acceptance results and approval; current general report is positive.
+- Explicit per-case acceptance sign-off: not recorded; maintainer reports successful installation and operation.
+- Publication: completed; individual acceptance evidence remains pending. Do not infer PASS from publication.
 
 ## After merge (record only verified facts)
 
-- Merge commit: pending
-- `main` CI run/result: pending
-- Tag `v0.2.0` and its commit: pending
+- Merge commit: `7ec180da94e021d01873b798ce08bd4606ec4f45` (PR #1, 2026-12-02)
+- `main` CI: [run 46908432474](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46908432474), success; job logs confirm 46 unit tests passed, zero failed/skipped, and 8 isolated Chromium cases passed.
+- Annotated tag `v0.2.0` resolves to the merge commit above; [release published](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.2.0) on 2026-12-02.
 - Production update or confirmation already on identical runtime files: pending
 - Post-deployment smoke test and rollback availability: pending
