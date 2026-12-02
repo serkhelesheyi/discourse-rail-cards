@@ -13,9 +13,9 @@ python tests/hadith-layout.py
 
 For an existing Chromium, set `CHROMIUM_PATH` to its executable path. On Linux CI use `python -m playwright install --with-deps chromium`. Unit tests exercise URL syntax, dimension detection, and the actual bundled records: every supplied `topicUrl` must pass the validator. This does not establish that a destination exists, is public, or contains the correct hadith. Browser tests load the actual hadith CSS section and helper in a static fixture; they test clipping, independent previews, expanded state, wrapping, resizing and focus, but not Ember compilation, modifier wiring, real navigation or theme cascade. GitHub workflow runs these independent tests on `ubuntu-24.04`, pinned because Playwright 1.57.0 failed to install Chromium dependencies on the Ubuntu 26.04 `ubuntu-latest` runner. Update the runner and Playwright version together only after checking compatibility. Record actual outcomes in `PROJECT_STATUS.md`.
 
-## Required target Discourse acceptance (not yet run)
+## Required target Discourse acceptance
 
-Use an unpublished test theme, same sidebar dependency and installed Discourse version. Record versions, date, browser and pass/fail for every item. Use a real public test topic/post; never commit sample destination IDs as if real.
+Use an unpublished test theme or staging site, same sidebar dependency and installed Discourse version. Record actual outcomes in [ACCEPTANCE-0.2.0.md](ACCEPTANCE-0.2.0.md). Record versions, date, browser and pass/fail for every item. Use a real public test topic/post; never commit sample destination IDs as if real.
 
 | ID | Scenario | Expected |
 | --- | --- | --- |

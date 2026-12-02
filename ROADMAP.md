@@ -7,10 +7,11 @@
 - [x] Separate Arabic and Persian three-line previews; detect actual overflow; preserve explicit line breaks.
 - [x] Keep random selection, bundled data, other cards and no hadith network request.
 - [x] Validate internal topic/post routes and add independent regression tests and CI configuration.
-- [ ] Maintainer supplied two destinations; relative-path correction prepared and local data regression passed. Verify both destinations are public and contain the corresponding hadiths.
+- [ ] Two destinations supplied; corrected relative paths confirmed in `d0a187f`. Verify public access and matching content.
 - [x] Apply changes to a branch and review the initial diff (draft PR #1, `98ba8c5`).
-- [x] Complete GitHub CI successfully on the runner-pin revision `dbe542f` ([run 46838787974](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46838787974): 45 Node tests, 8 isolated browser cases). Latest reviewed `302391d` also passed ([run 46841515811](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46841515811)); rerun CI after the data-regression follow-up.
-- [ ] Preview in target Discourse and complete `docs/TESTING.md`; record versions and results.
+- [x] Complete GitHub CI successfully on the runner-pin revision `dbe542f` ([run 46838787974](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46838787974): 45 Node tests, 8 isolated browser cases). Latest reviewed `302391d` also passed ([run 46841515811](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46841515811)); data-regression follow-up `d0a187f` also passed ([run 46842900501](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46842900501)): 46 Node tests and 8 isolated browser cases.
+- [x] Maintainer reports successful installation and general operation on target Discourse (2026-12-02).
+- [ ] Complete [acceptance record](docs/ACCEPTANCE-0.2.0.md) with versions, verified revision, T01–T14 results and explicit approval.
 - [ ] Merge and release after acceptance; keep prior revision available for rollback.
 
 Gate: all required target-forum tests pass, verified destination(s) actually work, no unrelated card regressions, and maintainer approves deployment. Until then, candidate only.
