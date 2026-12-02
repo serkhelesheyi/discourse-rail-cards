@@ -9,7 +9,7 @@
 - [x] Validate internal topic/post routes and add independent regression tests and CI configuration.
 - [ ] Maintainer supplies and verifies real public destinations; no placeholder links in production data.
 - [x] Apply changes to a branch and review the initial diff (draft PR #1, `98ba8c5`).
-- [ ] Complete GitHub CI successfully (initial Node suite passed; browser setup failed on Ubuntu 26.04; runner pin follow-up pending CI).
+- [x] Complete GitHub CI successfully on the runner-pin revision `dbe542f` ([run 46838787974](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46838787974): 45 Node tests, 8 isolated browser cases). Rerun CI after further changes.
 - [ ] Preview in target Discourse and complete `docs/TESTING.md`; record versions and results.
 - [ ] Merge and release after acceptance; keep prior revision available for rollback.
 
