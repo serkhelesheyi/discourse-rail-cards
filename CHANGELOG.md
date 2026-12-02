@@ -1,12 +1,13 @@
 # Changelog
 
-## 0.3.0 — implementation candidate (not released)
+## 0.3.0 — released 2026-12-02
 
 - Native `objects` settings for administrator-managed hadiths, localized labels, multiline fields, enabled state and four unchanged seed records.
 - Refine editor terminology and use the existing bibliographic source as the list label; no change to stored fields or identity.
 - Authoritative collection with no runtime fallback, validated eligible records and duplicate-ID filtering; same-site full URLs and existing relative topic/post routes.
 - Preserve existing card layout, random selection and no hadith network request. Add unit and YAML/default/locale parity tests; candidate CI passed (69 unit tests and 8 isolated Chromium scenarios). Maintainer reports correct admin operations, retained edits, disable-all behavior and link handling; remaining acceptance checks are recorded in the design checklist.
 - Independent JSON backup verified from maintainer terminal output (7 records); off-server transfer and restoration to a separate candidate reported successful. Maintainer also reports successful mixed-state recovery, empty collection across update, reset, rollback/re-upgrade and three-card smoke tests. Individual traces remain unavailable; no new runtime code in this checkpoint.
+- [v0.3.0](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.3.0) published from `9fb3b48da1d9ff4f4416ae2249e8506bc5b5f9f5` after PR #2 merge and successful [main CI](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46947697520) (69 unit tests, 8 isolated Chromium cases, schema/seed/locale parity). Maintainer reports final pinned deployment, preserved seven-record collection, smoke checks and Git bundle backup; detailed final traces remain unrecorded.
 
 ## 0.2.0 — released 2026-12-02
 

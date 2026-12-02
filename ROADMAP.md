@@ -17,7 +17,7 @@
 
 Gate: maintainer explicitly reported completing the target-forum practical tests successfully on 2026-12-02 and requested continuation. Proceed with development on that evidence; preserve the outstanding per-case trace and environment metadata in the acceptance record. No independent runtime verification is claimed.
 
-## 0.3.0 — implementation candidate; not released
+## 0.3.0 — released 2026-12-02
 
 - [x] Verify installed core and native editor source; record schema design.
 - [x] Implement structured settings and localized controls, preserve four initial texts and filter enabled valid records without fallback.
@@ -28,13 +28,14 @@ Gate: maintainer explicitly reported completing the target-forum practical tests
 - [x] Follow-up CI passed; maintainer reports retained custom records, disable-all behavior and correct same-site/external URL handling.
 - [x] Independent JSON export and exact DB comparison evidenced by maintainer terminal output; off-server copy and separate candidate restore reported successful.
 - [x] Maintainer reports successful mixed-state recovery, saved empty array across update, reset, rollback/re-upgrade and three-card smoke tests on a disposable test copy.
-- [ ] Record missing per-case traces and installed revisions where available; obtain maintainer acceptance of residual evidence gaps before merge.
-- [ ] Review, merge, tag and release only after successful acceptance and maintainer approval.
+- [x] PR #2 merged; main CI passed; annotated tag and [v0.3.0](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.3.0) published on 2026-12-02.
+- [x] Maintainer reports final pinned deployment, exact data preservation, three-card smoke checks and independent Git bundle backup successful.
+- [ ] Residual evidence only: record missing individual acceptance traces, exact sidebar revision and browser details if available; no independent coverage claim.
 
 See ADR-004 in [architecture](docs/ARCHITECTURE.md) and the [design and acceptance checklist](docs/HADITH-ADMIN-DESIGN.md). Daily selection and extraction remain deferred.
 
-## Later — separate proposal
+## 0.4.0 — next proposal: large collection evaluation (not implemented)
 
-Evaluate large hadith collections (100–500 representative entries) for editor and settings payload performance. Consider searchable/filterable management only after measurement; no native editor fork in 0.3.0.
+Evaluate 100, 250 and 500 representative synthetic/public records on an isolated test environment. Measure serialized settings size, native editor open/save latency, list usability and card rendering cost. Compare search/filter/pagination approaches and native settings limits only after measurement; no architecture or implementation is approved yet.
 
 Evaluate structured extraction from public forum posts only if editorial format, permissions, caching, synchronization and error handling are defined. No automatic scraping or content mutation in current scope.
