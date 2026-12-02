@@ -23,11 +23,15 @@ Gate: maintainer explicitly reported completing the target-forum practical tests
 - [x] Implement structured settings and localized controls, preserve four initial texts and filter enabled valid records without fallback.
 - [x] Implement same-origin full addressing and retain relative URL validation.
 - [x] Add unit and settings/locale parity tests; document migration/rollback.
-- [ ] Confirm candidate branch CI and actual native editor/runtime H01–H13 on an unpublished test installation.
+- [x] Implementation branch CI passed; maintainer reports adding/removing records and correct display.
+- [x] Improve native editor list labels using existing source field; clarify reorder behavior and large-list limitations.
+- [ ] Confirm follow-up CI, retention of existing custom records and remaining native editor/runtime H01–H13 on an unpublished test installation.
 - [ ] Review, merge, tag and release only after successful acceptance and maintainer approval.
 
 See ADR-004 in [architecture](docs/ARCHITECTURE.md) and the [design and acceptance checklist](docs/HADITH-ADMIN-DESIGN.md). Daily selection and extraction remain deferred.
 
 ## Later — separate proposal
+
+Evaluate large hadith collections (100–500 representative entries) for editor and settings payload performance. Consider searchable/filterable management only after measurement; no native editor fork in 0.3.0.
 
 Evaluate structured extraction from public forum posts only if editorial format, permissions, caching, synchronization and error handling are defined. No automatic scraping or content mutation in current scope.

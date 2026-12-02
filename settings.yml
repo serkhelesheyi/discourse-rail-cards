@@ -25,8 +25,8 @@ hadiths:
       source: "وسائل الشیعة  ج۲۰ ص۲۹۴"
       topicUrl: "/t/6739"
   schema:
-    name: hadith
-    identifier: id
+    name: "حدیث / Hadith"
+    identifier: source
     properties:
       id:
         type: string

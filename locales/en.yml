@@ -3,26 +3,26 @@ en:
     description: "Three independent cards for the Discourse Right Sidebar Blocks component."
     settings:
       hadiths:
-        description: "Manage the selected hadith collection. Only enabled, valid entries appear."
+        description: "Manage the selected hadith collection. Only enabled, valid entries appear. Up and down arrows reorder entries."
         schema:
           properties:
             id:
-              label: "Hadith identifier"
-              description: "Required unique string, without surrounding spaces. Keep it stable."
+              label: "Unique hadith identifier"
+              description: "Stable unique record ID, without surrounding spaces. The source is used as the list title."
             enabled:
-              label: "Enabled"
-              description: "Enable after reviewing the hadith and its source."
+              label: "Show in hadith card"
+              description: "Enable after reviewing the text and citation."
             arabic:
-              label: "Arabic text"
-              description: "Required plain text; line breaks are supported."
+              label: "Original hadith (Arabic)"
+              description: "Plain Arabic text without HTML; multiple lines are supported."
             translation:
-              label: "Persian translation"
-              description: "Optional plain text; line breaks are supported."
+              label: "Persian translation of hadith"
+              description: "Optional verified Persian translation; multiple lines are supported."
             source:
-              label: "Scientific source"
-              description: "Required bibliographic citation, separate from the forum link."
+              label: "Source and reference"
+              description: "Work, volume, page or hadith number. This citation also serves as the editor list title."
             topicUrl:
-              label: "Related forum link"
+              label: "Related topic or post link"
               description: "Optional public topic/post path or complete same-site URL, without query or fragment. Invalid links are hidden."
   rail:
     hadith_title: "Selected hadith"

@@ -1,6 +1,6 @@
 # Project status — 0.2.0 released / 0.3.0 implementation candidate
 
-Released baseline: `main` remains at `7ec180da94e021d01873b798ce08bd4606ec4f45`; implementation patch base `feat/hadith-admin-settings` is `5ea032197d0b1f901303a4cd210310ec6704f759` as checked on 2026-12-02. [PR #1](https://github.com/serkhelesheyi/discourse-rail-cards/pull/1) merged on 2026-12-02; annotated tag `v0.2.0` resolves to that merge commit; [Release](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.2.0) is published, neither draft nor prerelease. The 0.3.0 implementation patch targets only the development branch, with no known pushed head yet. Historical candidate evidence below is retained.
+Released baseline: `main` remains at `7ec180da94e021d01873b798ce08bd4606ec4f45`; admin usability patch base `feat/hadith-admin-settings` is `918a7e16cdf265e24e4d6f48bd33232fbe09083f` as checked on 2026-12-02. [PR #1](https://github.com/serkhelesheyi/discourse-rail-cards/pull/1) merged on 2026-12-02; annotated tag `v0.2.0` resolves to that merge commit; [Release](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.2.0) is published, neither draft nor prerelease. Candidate 0.3.0 is pushed to the development branch only. Historical evidence below is retained.
 
 | Item | Status / evidence |
 | --- | --- |
@@ -23,6 +23,9 @@ Released baseline: `main` remains at `7ec180da94e021d01873b798ce08bd4606ec4f45`;
 | Version 0.3.0 | Candidate implementation prepared: standard objects settings, localized fields, unchanged seeds, settings-only selection, same-origin links, parity and unit regression coverage, migration guide. No release or runtime validation yet. |
 | Implementation checkpoint verification | Local Node v24.22.3: 69/69 tests passed; Python YAML test verified all four original records, field schema and both locales. Local isolated browser test could not launch because the Chromium executable is missing. Prior CI results do not prove this candidate's browser result; await new CI. No native Discourse editor/runtime test executed. |
 | Design checkpoint verification | Parsed YAML fixture and compared all four records field-for-field with the current bundled collection (excluding the added enabled flag); exact matches including string ID `0001`. Both textarea flags verified. Existing 46 unit tests passed locally. Browser suite could not launch locally because the Chromium executable is missing; no new browser pass claimed. No Discourse runtime test performed. |
+| Implementation CI | [Run 46917507204](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46917507204) at `918a7e1`: logs verify 69/69 unit tests (0 failed/skipped), schema/seed/both locale checks, and 8 isolated Chromium scenarios passed. |
+| Candidate forum evidence | Maintainer screenshot shows native Persian editor on 0.3.0 feature branch; maintainer reports adding/removing several records and correct display. These are partial practical observations, not all H01–H13. |
+| Admin usability patch | Source review of exact installed editor confirms arrows reorder, tree renders every record, no native search/pagination. Changed only schema display name/identifier and localized labels; no fields/defaults/IDs or runtime code changed. Local 69/69 and YAML/locale parity tests passed. Local browser could not launch due to missing executable. Large collection and actual persistence after update remain untested. |
 
 ## Decisions / assumptions
 
@@ -30,4 +33,4 @@ Three lines per text is the default visual budget. Link is a separate optional f
 
 ## Next single action
 
-Apply the implementation patch on the feature branch, verify new CI, then install the exact candidate on an unpublished test theme and complete H01–H13 in `docs/HADITH-ADMIN-DESIGN.md`. Do not merge or deploy before real native editor and card validation and maintainer approval. Record actual sidebar revision and test environment. Unrecorded runtime checks remain unverified.
+Apply the admin usability patch on the feature branch and check CI. Back up the current saved collection and update only the test component; verify existing additions/deletions survive and source-based list labels display. Complete remaining H01–H13 before merge/release. Record actual sidebar revision and test environment. Evaluate large collections separately without changing production data.

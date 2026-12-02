@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 setting = yaml.safe_load((ROOT / "settings.yml").read_text())["hadiths"]
 assert setting["type"] == "objects"
 properties = setting["schema"]["properties"]
-assert setting["schema"]["identifier"] == "id"
+assert setting["schema"]["identifier"] == "source"
+assert setting["schema"]["name"] == "حدیث / Hadith"
 assert set(properties) == {"id", "enabled", "arabic", "translation", "source", "topicUrl"}
 assert properties["arabic"]["textarea"] is True
 assert properties["translation"]["textarea"] is True

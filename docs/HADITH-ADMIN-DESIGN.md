@@ -36,7 +36,9 @@ Place these labels and corresponding descriptions under each locale's `theme_met
 4. Replace the single selection source in the hadith component; retain markup, overflow modifier, CSS, other cards and one random choice per instance. Compare every seeded field to the existing records, including whitespace, strings and absent optional links.
 5. Add unit tests, isolated browser regressions, real target checks and migration/rollback documentation. Do not remove the parity reference until an immutable fixture or equivalent regression is in place.
 
-## Acceptance matrix for 0.3.0 (planned; none executed)
+## Acceptance matrix for 0.3.0 (partial maintainer evidence)
+
+On 2026-12-02 the maintainer supplied an image of the native editor and reported adding and deleting several hadiths and correct card display. These are partial H02/H03/H09 observations; other scenario details and explicit per-case outcomes remain unrecorded. The usability follow-up changes the display identifier to `source` (not the stable record ID) and uses a bilingual schema name. Recheck existing saved records after updating; H10 is especially important. The historical design fixture retains the original identifier for reference.
 
 | ID | Scenario | Expected |
 | --- | --- | --- |
