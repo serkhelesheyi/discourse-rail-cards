@@ -6,7 +6,7 @@ An independent Discourse **theme component** providing three cards for [Discours
 
 | Block | Behavior |
 | --- | --- |
-| `block-rail-hadith` | Selects a random hadith from bundled data, with Arabic, optional Persian translation, source, independent three-line previews, and optional forum navigation. |
+| `block-rail-hadith` | Selects a random enabled hadith from admin-managed settings, with Arabic, optional Persian translation, source, independent three-line previews, and optional forum navigation. |
 | `block-rail-hot-topics` | Shows up to five hot topics, falling back to weekly top topics on request failure. |
 | `block-rail-links` | Displays configurable links or the default Categories and About links. |
 
@@ -27,38 +27,28 @@ English and Persian interface translations are included. The hadith content itse
 ]
 ```
 
-Names correspond to `component:<name>` resolver entries. Blocks can be ordered or omitted independently. Availability on particular routes and screen sizes depends on the sidebar component and active theme. This component's own `settings.yml` is currently empty.
+Names correspond to `component:<name>` resolver entries. Blocks can be ordered or omitted independently. Availability on particular routes and screen sizes depends on the sidebar component and active theme. The 0.3.0 candidate defines a native `hadiths` objects setting.
 
 ## Maintaining the hadith collection
 
-Edit [`javascripts/discourse/data/hadiths.js`](javascripts/discourse/data/hadiths.js). Each record is a JavaScript object:
-
-```js
-{
-  id: "hekmat-3",
-  arabic: "الْبُخْلُ عَارٌ.",
-  translation: "بخل، ننگ است.",
-  source: "نهج‌البلاغه، حکمت ۳",
-  // Example only: replace with a verified public post path before publishing.
-  topicUrl: "/t/example-topic/123/8",
-},
-```
+In Discourse administration, open the Rail Cards theme component and edit its `hadiths` setting. Add, edit, remove, reorder or enable records using the native object editor, then save. New records are disabled until enabled. The four original records are the initial defaults.
 
 | Field | Meaning |
 | --- | --- |
 | `id` | Stable, unique editorial identifier; use a string. |
+| `enabled` | Only checked records appear. |
 | `arabic` | Arabic quotation as plain text. |
 | `translation` | Persian translation as plain text; the template permits an empty or omitted translation. |
 | `source` | Bibliographic citation as plain text, not an interactive URL. |
-| `topicUrl` | Optional site-relative topic or post path. Omit it until a real public destination is verified. |
+| `topicUrl` | Optional site-relative topic or post path or same-origin full URL. Omit it until a real public destination is verified. |
 
-Verify quotations, attributions, translations, and edition-specific references before publishing. Use valid JavaScript string escaping for quotation marks and newlines. Line breaks are preserved using `white-space: pre-line`; use `\n` or a valid multiline template literal. Avoid adding HTML to the text fields; the current template renders them as text. Use only material suitable for all viewers who can load this component. Bundled records are not access-controlled per topic.
+Verify quotations, attributions, translations, and edition-specific references before publishing. Enter actual line breaks in the multiline editor. Avoid HTML; the template renders plain text. Use only material suitable for all viewers who can load this component. Theme records are public to those viewers, not access-controlled per topic.
 
 The random selection occurs when the Glimmer component instance is created, not on a fixed daily schedule or necessarily on every route transition. An empty collection produces no card. Each text has a separate three-line preview. A measured overflow shows Full text; expanding reveals both texts. The source and valid forum link are outside the clipped body. The footer is omitted if neither action applies. No network request is made to load hadiths.
 
-Use `/t/<slug>/<topic-id>[/<post-number>]`, `/t/<topic-id>`, or `/p/<post-id>`. Remove the domain, deployment base path, query and fragment from a copied URL. The validator accepts a conservative slug alphabet (including Persian/Arabic letters), rejects malformed or external paths, and uses Discourse `getURL` for the deployment base path. It does not check destination existence or permissions. See [Hadith guide](docs/HADITHS.md).
+Use `/t/<slug>/<topic-id>[/<post-number>]`, `/t/<topic-id>`, `/p/<post-id>`, or a full URL with the same scheme, host, port and installation base path. Remove query and fragment. The validator accepts a conservative slug alphabet (including Persian/Arabic letters), rejects malformed or external paths, and uses Discourse `getURL` for the deployment base path. Invalid links are hidden; it does not check destination existence or permissions at render time. See [Hadith guide](docs/HADITHS.md).
 
-After editing the repository, update the installed component through Discourse administration and verify the resulting card in a test theme.
+Saving settings suffices; reload the page to create a new card instance. Deleting or disabling all records hides the card. Only an explicit settings reset restores defaults. See [migration and rollback](docs/MIGRATION-0.3.0.md) before updating the installed component.
 
 ## Configuring quick links
 
@@ -88,10 +78,10 @@ No additional backend or API credentials are required by the current implementat
 
 ```text
 about.json                              Component metadata and version
-settings.yml                            Theme settings (currently empty)
+settings.yml                            Native hadith settings and initial defaults
 common/common.scss                      Card styling and selected sidebar surfaces
 javascripts/discourse/components/        Independent Glimmer components
-javascripts/discourse/data/hadiths.js     Bundled hadith collection
+javascripts/discourse/data/hadiths.js     0.2.0 data retained for parity tests only
 javascripts/discourse/lib/                URL validation and overflow measurement
 tests/                                  Isolated unit and browser regression tests
 .github/workflows/                       CI workflow
@@ -108,7 +98,7 @@ Styles use Discourse color and typography variables rather than source-theme pri
 
 ## Compatibility and release checklist
 
-No minimum or maximum Discourse version is currently declared in `about.json`. The candidate includes isolated Node and Chromium tests and a GitHub Actions workflow. They do not compile or render the actual Ember component. See [testing](docs/TESTING.md) and [current status](PROJECT_STATUS.md). The target forum's Discourse version, sidebar version and runtime behavior have not been independently verified in this review.
+No minimum or maximum Discourse version is currently declared in `about.json`. The published 0.2.0 release includes isolated Node and Chromium tests and a GitHub Actions workflow. They do not compile or render the actual Ember component. See [testing](docs/TESTING.md) and [current status](PROJECT_STATUS.md). The target forum's Discourse version, sidebar version and runtime behavior have not been independently verified in this review.
 
 Before releasing changes:
 
@@ -123,7 +113,7 @@ Before releasing changes:
 
 ## Release workflow
 
-Version 0.2.0 is a candidate until integrated tests pass on the target forum. Read [ROADMAP.md](ROADMAP.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md) before starting any new work. Structured admin-managed hadiths are reserved for 0.3.0; automatic extraction is a separate future proposal.
+[Version 0.2.0](https://github.com/serkhelesheyi/discourse-rail-cards/releases/tag/v0.2.0) was published on 2026-12-02; main CI passed and the maintainer reports successful practical tests. The 0.3.0 candidate on the development branch is not released and requires native editor/runtime acceptance. Read [ROADMAP.md](ROADMAP.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md) before new work. Automatic extraction is a separate future proposal.
 
 ## References and license
 

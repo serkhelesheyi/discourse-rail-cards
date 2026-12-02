@@ -1,6 +1,29 @@
 en:
   theme_metadata:
     description: "Three independent cards for the Discourse Right Sidebar Blocks component."
+    settings:
+      hadiths:
+        description: "Manage the selected hadith collection. Only enabled, valid entries appear. Up and down arrows reorder entries."
+        schema:
+          properties:
+            id:
+              label: "Unique hadith identifier"
+              description: "Stable unique record ID, without surrounding spaces. The source is used as the list title."
+            enabled:
+              label: "Show in hadith card"
+              description: "Enable after reviewing the text and citation."
+            arabic:
+              label: "Original hadith (Arabic)"
+              description: "Plain Arabic text without HTML; multiple lines are supported."
+            translation:
+              label: "Persian translation of hadith"
+              description: "Optional verified Persian translation; multiple lines are supported."
+            source:
+              label: "Source and reference"
+              description: "Work, volume, page or hadith number. This citation also serves as the editor list title."
+            topicUrl:
+              label: "Related topic or post link"
+              description: "Optional public topic/post path or complete same-site URL, without query or fragment. Invalid links are hidden."
   rail:
     hadith_title: "Selected hadith"
     hadith_more: "Full text"

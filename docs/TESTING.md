@@ -6,7 +6,8 @@ Run from the repository root:
 
 ```sh
 node --test tests/hadith-utils.test.mjs
-python -m pip install playwright==1.57.0
+python -m pip install playwright==1.57.0 PyYAML==6.0.2
+python tests/hadith-settings.py
 python -m playwright install chromium
 python tests/hadith-layout.py
 ```
@@ -35,3 +36,5 @@ Use an unpublished test theme or staging site, same sidebar dependency and insta
 | T14 | Rollback | Prior component revision or disabled candidate restores baseline. |
 
 Release only after required checks pass, CI succeeds and maintainer approves. Record failed and not-applicable tests explicitly. To isolate cases temporarily use a single test record on the test branch/theme; restore the curated collection before merge. Never change authentic hadith texts for testing in production.
+
+For 0.3.0 also run the [H01–H13 native editor and migration matrix](HADITH-ADMIN-DESIGN.md) on an unpublished test theme, following [migration and rollback](MIGRATION-0.3.0.md). The settings test verifies actual YAML defaults against the historical module and matches locale field metadata. Unit tests cover the pure settings adapter and same-site URL rules; none of these prove Ember compilation or actual editor persistence.

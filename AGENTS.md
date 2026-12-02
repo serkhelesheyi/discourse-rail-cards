@@ -4,7 +4,7 @@ Start every work session by reading `PROJECT_STATUS.md`, `ROADMAP.md`, `docs/ARC
 
 ## Scope and guardrails
 
-- Work on one roadmap milestone at a time. Do not begin 0.3.0 until the 0.2.0 acceptance gate passes; do not silently add features or refactor unrelated cards.
+- Work on one roadmap milestone at a time. The maintainer has reported successful 0.2.0 practical acceptance; 0.3.0 development may proceed. Record missing individual evidence honestly. Do not silently add features or refactor unrelated cards.
 - Use a branch and a reviewable diff. Preserve user changes, existing hadith texts and license. Never invent topic links, citations, test outcomes or compatibility versions.
 - Maintain three independent Right Sidebar Blocks components. No changes to Discourse core, source theme, or the sidebar dependency are required for the 0.2.0 scope.
 - Treat bundled data as public. Only publish verified quotations, translations and public forum paths. No tokens, private content, HTML injection, or external hadith navigation.

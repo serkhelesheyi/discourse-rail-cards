@@ -19,5 +19,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.57.0
+      - run: python -m pip install PyYAML==6.0.2
+      - run: python tests/hadith-settings.py
       - run: python -m playwright install --with-deps chromium
       - run: python tests/hadith-layout.py

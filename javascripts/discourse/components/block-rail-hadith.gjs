@@ -2,22 +2,24 @@ import Component from "@glimmer/component";
 import { action } from "@ember/object";
 import { on } from "@ember/modifier";
 import { tracked } from "@glimmer/tracking";
-import { themePrefix } from "virtual:theme";
+import { settings, themePrefix } from "virtual:theme";
 import getURL from "discourse/lib/get-url";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
 import { i18n } from "discourse-i18n";
-import HADITHS from "../data/hadiths";
 import observeOverflow from "../lib/rail-hadith-overflow";
-import { normalizeTopicUrl } from "../lib/rail-hadith-utils";
+import { selectHadith } from "../lib/rail-hadith-utils";
 
 export default class BlockRailHadith extends Component {
   @tracked isExpanded = false;
   @tracked isOverflowing = false;
 
-  hadith = HADITHS[Math.floor(Math.random() * HADITHS.length)];
+  hadith = selectHadith(settings?.hadiths, {
+    origin: window.location.origin,
+    basePath: getURL(),
+  });
 
   get topicHref() {
-    const path = normalizeTopicUrl(this.hadith?.topicUrl);
+    const path = this.hadith?.topicUrl;
     return path ? getURL(path) : null;
   }
 
