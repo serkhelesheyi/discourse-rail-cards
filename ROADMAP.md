@@ -7,9 +7,9 @@
 - [x] Separate Arabic and Persian three-line previews; detect actual overflow; preserve explicit line breaks.
 - [x] Keep random selection, bundled data, other cards and no hadith network request.
 - [x] Validate internal topic/post routes and add independent regression tests and CI configuration.
-- [ ] Maintainer supplies and verifies real public destinations; no placeholder links in production data.
+- [ ] Maintainer supplied two destinations; relative-path correction prepared and local data regression passed. Verify both destinations are public and contain the corresponding hadiths.
 - [x] Apply changes to a branch and review the initial diff (draft PR #1, `98ba8c5`).
-- [x] Complete GitHub CI successfully on the runner-pin revision `dbe542f` ([run 46838787974](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46838787974): 45 Node tests, 8 isolated browser cases). Rerun CI after further changes.
+- [x] Complete GitHub CI successfully on the runner-pin revision `dbe542f` ([run 46838787974](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46838787974): 45 Node tests, 8 isolated browser cases). Latest reviewed `302391d` also passed ([run 46841515811](https://github.com/serkhelesheyi/discourse-rail-cards/actions/runs/46841515811)); rerun CI after the data-regression follow-up.
 - [ ] Preview in target Discourse and complete `docs/TESTING.md`; record versions and results.
 - [ ] Merge and release after acceptance; keep prior revision available for rollback.
 

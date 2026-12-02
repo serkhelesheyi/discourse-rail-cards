@@ -33,3 +33,14 @@ for (const [name, dims, expected] of [
     assert.equal(hasClippedText(body), expected);
   });
 }
+
+// Exercise the actual bundled records, not only synthetic validator inputs.
+const data = await readFile(new URL("../javascripts/discourse/data/hadiths.js", import.meta.url), "utf8");
+const { default: hadiths } = await import(`data:text/javascript;base64,${Buffer.from(data).toString("base64")}`);
+test("bundled hadith topic URLs are valid internal routes when supplied", () => {
+  for (const hadith of hadiths) {
+    if (Object.hasOwn(hadith, "topicUrl")) {
+      assert.ok(normalizeTopicUrl(hadith.topicUrl), `Invalid topicUrl for hadith ${hadith.id}`);
+    }
+  }
+});
